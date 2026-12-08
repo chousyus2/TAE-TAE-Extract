@@ -966,7 +966,7 @@ const CX=[
   f:[['press','언론사','text','TAE❣TAE 일보'],['section','분류','text','사회'],['title','기사 제목','text','비 오는 밤, 우산은 하나였다'],['sub','요약 (| 로 줄바꿈)','text','도심 한복판, 우산 하나를 나눠 쓴 두 사람|“한 사람 어깨만 다 젖어 있었다”'],['date','입력 시각','text','2026.11.22. 오후 10:17'],['mdate','수정 시각','text','2026.11.22. 오후 11:02'],['reporter','기자','text','서태건 기자'],['email','기자 메일','text','taegeon@taetae.kr'],['desk','부서','text','심야 리포트'],['photo','사진','img',''],['caption','사진 설명','text','22일 밤 서울 시내에서 우산 하나를 나눠 쓴 두 사람.'],['r1','좋아요','text','214'],['r2','훈훈해요','text','37'],['r3','후속기사 원해요','text','12'],['related','관련 기사 (| 로 구분)','text','우산 하나에 담긴 마음… 시민 사연 모음|“비 오는 날 생각나는 사람” 설문 결과|기상청 “이번 주말까지 비”'],['accent','포인트 색','color','#1a56db']],
   sample:`22일 밤 서울 시내에서 우산 하나를 나눠 쓴 두 사람이 목격돼 화제다.\n\n목격자 A씨는 "한 사람이 우산을 상대 쪽으로 기울이고 있었다"며 "본인 어깨는 다 젖어 있었다"고 전했다.\n[1] 별거 아니었어요.\n\n한편 기상청은 이번 주말까지 비가 이어질 것으로 내다봤다.`},
  {k:'receipt',n:'🧾 영수증',help:'<code>품목 | 금액</code> 또는 <code>품목 | 수량 | 금액</code>으로 한 줄씩 적어요. 금액 없이 품목만 적어도 번호가 붙고 ITEM COUNT에 세어져요. 번호 없는 메모 줄은 맨 앞에 <code>*</code>를 붙여요. 금액이 숫자면 합계가 자동으로 계산되고, "합계 문구"를 적으면 그 글로 바뀌어요.',
-  f:[['welcome','윗줄 문구','text','WELCOME'],['title','제목','text','Love Receipt'],['titleFont','제목 서체','font','Great Vibes'],['names','이름 줄','text','SEO TAE GEON × BAEK CHA YEONG'],['photo','사진','img',''],['date','날짜','text','SUNDAY  NOV 22'],['cashier','CASHIER','text','No. 0417'],['currency','통화 기호','text','₩'],['totalText','합계 문구','text','FOREVER ♥'],['footer','맨 아래 문구','text','• Universe to. Love •'],['accent','포인트 색','color','#6f86a8'],['paper','종이 색','color','#fffdf8'],['width','영수증 폭','range',62,35,100,'%']],
+  f:[['bgType','배경 종류','seg','단색',['단색','반짝이','체크무늬','사진 블러']],['patColor','무늬 색','color','#b9a3d6'],['patSize','무늬 크기','range',90,30,200,'px'],['bgPhoto','블러 사진 (비우면 영수증 사진)','img',''],['blurDim','블러 밝기 (−어둡게 / +밝게)','range',-20,-80,80,''],['blurZoom','블러 확대','range',120,100,250,'%'],['welcome','윗줄 문구','text','WELCOME'],['title','제목','text','Love Receipt'],['titleFont','제목 서체','font','Great Vibes'],['names','이름 줄','text','SEO TAE GEON × BAEK CHA YEONG'],['photo','사진','img',''],['date','날짜','text','SUNDAY  NOV 22'],['cashier','CASHIER','text','No. 0417'],['currency','통화 기호','text','₩'],['totalText','합계 문구','text','FOREVER ♥'],['footer','맨 아래 문구','text','• Universe to. Love •'],['accent','포인트 색','color','#6f86a8'],['paper','종이 색','color','#fffdf8'],['width','영수증 폭','range',62,35,100,'%']],
   sample:`서태건 | 2,260\n백차영 | 1,217\nFIRST LOVE | 5,000\nLAST LOVE | 10,000\n무채색의 세상을 | 700\n너로 물들이다. | 1,000,000`},
  {k:'translate',n:'🔤 번역 시트',help:'일반 줄은 원문, <code>[-]</code> 줄은 번역으로 들어가요.',
   f:[['app','앱 이름','text','번역'],['from','원문 언어','text','한국어'],['to','번역 언어','text','영어'],['note','맨 아래 문구','text','Love rides on the translator ♡'],['accent','포인트 색','color','#1fb46b']],
@@ -1004,7 +1004,28 @@ const CX=[
 ];
 const CXM=Object.fromEntries(CX.map(c=>[c.k,c]));
 const CX_BG={news:'#eef0f3',receipt:'#ebe7f3',translate:'#e6f2ea',movie:'#141414',dm:'#f1f1f4',message:'#fde9ec',discord:'#1e1f22',lounge:'#eef0f2',ytc:'#efefef',xpost:'#e7eef4',calls:'#e9e9ee',search:'#eef4ef',lock:'#2a2a2e'};
-CX.forEach(c=>{if(c.f)c.f.unshift(['cvbg','캔버스 바탕색','color',CX_BG[c.k]||'#f2f2f2'])});
+CX.forEach(c=>{if(c.f){const i=c.k==='receipt'?1:0;c.f.splice(i,0,['cvbg','캔버스 바탕색','color',CX_BG[c.k]||'#f2f2f2'])}});
+const CX_WHEN={'receipt.patColor':'bgType:반짝이,체크무늬','receipt.patSize':'bgType:반짝이,체크무늬','receipt.bgPhoto':'bgType:사진 블러','receipt.blurDim':'bgType:사진 블러','receipt.blurZoom':'bgType:사진 블러'};
+function rgbArr(h){const m=String(h).replace('#','');const f=m.length===3?m.split('').map(x=>x+x).join(''):m.slice(0,6);const n=parseInt(f,16);return isNaN(n)?[0,0,0]:[n>>16&255,n>>8&255,n&255]}
+const tintC=(h,f)=>'#'+rgbArr(h).map(v=>Math.round(v+(255-v)*f).toString(16).padStart(2,'0')).join('');
+function sRand(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const STAR4='<svg viewBox="0 0 20 20" style="display:block;width:100%;height:100%"><path d="M10 0C10.9 6.6 13.4 9.1 20 10 13.4 10.9 10.9 13.4 10 20 9.1 13.4 6.6 10.9 0 10 6.6 9.1 9.1 6.6 10 0Z" fill="currentColor"/></svg>';
+let cxBlur={key:'',url:''};
+async function makeCxBlur(src){if(!src){cxBlur={key:'',url:''};return}const key=src.length+'|'+src.slice(-60);if(key===cxBlur.key)return;
+  const im=await loadImg(src);const sw=40,sh=Math.max(1,Math.round(im.naturalHeight/im.naturalWidth*sw));const a=document.createElement('canvas');a.width=sw;a.height=sh;a.getContext('2d').drawImage(im,0,0,sw,sh);
+  const b=document.createElement('canvas');b.width=sw*16;b.height=sh*16;const x=b.getContext('2d');x.imageSmoothingQuality='high';if('filter' in x)x.filter='blur(6px)';x.drawImage(a,-8,-8,b.width+16,b.height+16);
+  cxBlur={key,url:b.toDataURL('image/jpeg',.9)}}
+function cxBackdrop(){if(S.concept!=='receipt')return'';const c=S.cx.receipt||{},t=c.bgType,pc=c.patColor||'#b9a3d6',k=(+c.patSize||90)/90;
+  if(t==='체크무늬'){const sz=Math.round(+c.patSize||90),[r,g,b]=rgbArr(pc),col=`rgba(${r},${g},${b},.26)`;return `<div style="position:absolute;inset:0;background-image:linear-gradient(90deg,${col} 50%,transparent 50%),linear-gradient(${col} 50%,transparent 50%);background-size:${sz}px ${sz}px"></div>`}
+  if(t==='반짝이'){const rn=sRand(1231),cols=[pc,tintC(pc,.55),'#ffffff',tintC(pc,.3)];let h='';
+    for(let i=0;i<54;i++){const x=rn()*100,y=rn()*100,sz=(28+rn()*70)*k,op=.35+rn()*.6,cl=cols[Math.floor(rn()*cols.length)];h+=`<span style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;transform:translate(-50%,-50%);color:${cl};opacity:${op.toFixed(2)}">${STAR4}</span>`}
+    for(let i=0;i<70;i++){const x=rn()*100,y=rn()*100,sz=(6+rn()*10)*k;h+=`<span style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;transform:translate(-50%,-50%);border-radius:50%;background:${rn()<.5?'#fff':tintC(pc,.4)};opacity:${(.3+rn()*.5).toFixed(2)}"></span>`}
+    return `<div style="position:absolute;inset:0;overflow:hidden">${h}</div>`}
+  if(t==='사진 블러'){const src=(cxImg(c.bgPhoto)||cxImg(c.photo)||{}).src;if(!src)return'';
+    if(cxBlur.key!==src.length+'|'+src.slice(-60)){makeCxBlur(src).then(()=>schedule()).catch(()=>{});return''}
+    const d=+c.blurDim||0,ov=d<0?`rgba(0,0,0,${(-d/100).toFixed(2)})`:`rgba(255,255,255,${(d/100).toFixed(2)})`;
+    return `<div style="position:absolute;inset:-6%;background:url(${cxBlur.url}) center/cover no-repeat;transform:scale(${((+c.blurZoom||120)/100).toFixed(3)})"></div><div style="position:absolute;inset:0;background:${ov}"></div>`}
+  return''}
 const cxOn=()=>S.concept&&S.concept!=='none';
 function cxDefaults(){const o={};CX.forEach(c=>{if(c.f){o[c.k]={};c.f.forEach(f=>o[c.k][f[0]]=f[3])}});return o}
 const cxImg=v=>v&&typeof v==='object'&&v.src?v:null;
@@ -1129,7 +1150,7 @@ function render(){
   const cls=['ctext','th-'+S.theme,S.justify?'jus':'',S.indent?'ind':'',isNovel?'novel':''].join(' ');
   const textBlock=`<div class="stretch" style="width:${(100/st).toFixed(3)}%;transform:scaleX(${st})"><div class="${cls}" style="column-count:${S.cols==='1'?1:2}">${isNovel?'<span class="novel-line"></span>':''}${bodyHTML()}</div></div>`;
   const cxo=cxOn();
-  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'}`:bgStyle()}"></div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
+  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
   if(!cxo&&S.bg.type==='html')$('#bgHtml').innerHTML=BGH.body;
   if(!cxo&&S.bg.type==='image'&&S.bg.img){
     const realH=c.offsetHeight;
@@ -1709,7 +1730,8 @@ function buildCx(){
   const c=CXM[S.concept];const sec=$('#sec-cxf');
   if(!c||!c.f){sec.querySelector('.body').innerHTML='<div class="note">기본 모드에서는 발췌 탭의 본문·채팅 설정이 그대로 쓰여요. 위에서 컨셉을 하나 골라 보세요.</div>';return}
   const cur=S.cx[c.k];
-  const fields=c.f.map(([k,l,t,d,mn,mx,u])=>{const key=`cx.${c.k}.${k}`;
+  const fields=c.f.map(f=>{const w=CX_WHEN[c.k+'.'+f[0]];const h=cxField(f);if(!w)return h;const [wk,wv]=w.split(':');return `<div data-when="cx.${c.k}.${wk}:${wv}">${h}</div>`}).join('');
+  function cxField([k,l,t,d,mn,mx,u]){const key=`cx.${c.k}.${k}`;
     if(t==='img'){const im=cxImg(cur[k]);return row(l,`<span class="cximg" style="${im?`background-image:url(${im.src})`:''}"></span><button class="btn sm" data-cximg="${k}">${im?'바꾸기':'사진 올리기'}</button>${im?`<button class="btn sm" data-cximgx="${k}">빼기</button>`:''}`)}
     if(t==='font'){const opts=[['Pretendard','프리텐다드'],['Nanum Myeongjo','나눔 명조'],['Nanum Gothic','나눔 고딕'],['Paperlogy','페이퍼로지'],...EN_FONTS.map(f=>[f,f])];
       const ud=cur.fontData;return row(l,`<select data-k="${key}">${opts.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}${ud?`<option value="__cx">내 폰트: ${esc(ud.name)}</option>`:''}</select><button class="btn sm" data-cxfont="${k}">폰트 추가</button>`)}
@@ -1717,7 +1739,7 @@ function buildCx(){
     if(t==='color')return col(l,key);
     if(t==='seg')return seg(l,key,mn.map(v=>[v,v]));
     if(t==='range')return rng(l,key,mn,mx,1,u||'');
-    return txt(l,key,'')}).join('');
+    return txt(l,key,'')}
   sec.querySelector('.body').innerHTML=`<div class="note"><b>${c.n}</b> — ${c.help}</div>${fields}<div class="btns"><button class="btn sm tea" id="cxSample">예시 글 넣기</button></div><div class="help">사진은 미리보기에서 끌어서 보이는 부분을 맞출 수 있어요.</div>`;
   syncUI();
 }
